@@ -1,0 +1,97 @@
+{
+  "catalog": 1,
+  "provider": {
+    "id": "citycare",
+    "name": "CityCare Labs",
+    "kind": "lab",
+    "network": "citycare_lab",
+    "ref_prefix": "CC",
+    "tagline": "Neighbourhood lab with walk-ins all week and Sunday mornings.",
+    "area": "Kondapur, Hyderabad",
+    "address": "2nd floor, Lake View Complex, Kondapur (demo address)",
+    "phone": "+91 40 0000 2222 (demo number)",
+    "theme": {
+      "primary": "#0f766e",
+      "accent": "#115e59",
+      "paper": "#f0fdfa"
+    }
+  },
+  "prep_note": "Water is allowed.",
+  "tests": {
+    "LIPID_FASTING": {
+      "price": 500,
+      "turnaround_hours": 24,
+      "fasting_hours": [
+        10,
+        12
+      ]
+    },
+    "FBS": {
+      "price": 100,
+      "turnaround_hours": 4,
+      "fasting_hours": [
+        8,
+        10
+      ]
+    },
+    "HBA1C": {
+      "price": 380,
+      "turnaround_hours": 8
+    },
+    "TSH": {
+      "price": 450,
+      "turnaround_hours": 48
+    },
+    "CBC": {
+      "price": 250,
+      "turnaround_hours": 6
+    },
+    "CREATININE": {
+      "price": 220,
+      "turnaround_hours": 8
+    }
+  },
+  "walk_in": {
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "open": "07:30",
+    "close": "20:00",
+    "slot_minutes": 30,
+    "capacity": 6
+  },
+  "home_collection": {
+    "fee": 150,
+    "slots": [
+      "07:00",
+      "08:00"
+    ],
+    "capacity": 1,
+    "routes": {
+      "500075": [
+        2,
+        4,
+        6
+      ],
+      "500084": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "rules": {
+    "fasting_sample_cutoff": "10:00",
+    "horizon_days": 7,
+    "min_lead_minutes": 600
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "catalog": 1,
+  "provider": {
+    "id": "sunrise",
+    "name": "Sunrise Diagnostics",
+    "kind": "lab",
+    "network": "sunrise_lab",
+    "ref_prefix": "SR",
+    "tagline": "Blood tests with early-morning home collection in west Hyderabad.",
+    "area": "Gachibowli, Hyderabad",
+    "address": "Plot 12, Sunrise Lane, Gachibowli (demo address)",
+    "phone": "+91 40 0000 1111 (demo number)",
+    "theme": {
+      "primary": "#b45309",
+      "accent": "#92400e",
+      "paper": "#fff7ed"
+    }
+  },
+  "prep_note": "Water is allowed. Take regular medicines as your doctor told you.",
+  "tests": {
+    "LIPID_FASTING": {
+      "price": 550,
+      "turnaround_hours": 24,
+      "fasting_hours": [
+        10,
+        12
+      ]
+    },
+    "FBS": {
+      "price": 120,
+      "turnaround_hours": 4,
+      "fasting_hours": [
+        8,
+        10
+      ]
+    },
+    "HBA1C": {
+      "price": 400,
+      "turnaround_hours": 6
+    },
+    "TSH": {
+      "price": 350,
+      "turnaround_hours": 24
+    },
+    "CBC": {
+      "price": 300,
+      "turnaround_hours": 6
+    },
+    "CREATININE": {
+      "price": 250,
+      "turnaround_hours": 8
+    },
+    "VITD": {
+      "price": 1100,
+      "turnaround_hours": 48
+    },
+    "URINE_RE": {
+      "price": 150,
+      "turnaround_hours": 6
+    }
+  },
+  "walk_in": {
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "open": "07:00",
+    "close": "18:00",
+    "slot_minutes": 30,
+    "capacity": 4
+  },
+  "home_collection": {
+    "fee": 100,
+    "slots": [
+      "06:30",
+      "07:15",
+      "08:00",
+      "08:45"
+    ],
+    "capacity": 1,
+    "routes": {
+      "500032": [
+        2,
+        4,
+        6
+      ],
+      "500075": [
+        1,
+        3,
+        5
+      ],
+      "500081": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "rules": {
+    "fasting_sample_cutoff": "09:30",
+    "horizon_days": 10,
+    "min_lead_minutes": 720
+  }
+}

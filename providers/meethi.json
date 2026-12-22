@@ -1,0 +1,121 @@
+{
+  "catalog": 1,
+  "provider": {
+    "id": "meethi",
+    "name": "Meethi Baat Labs",
+    "kind": "lab",
+    "network": "meethi_lab",
+    "ref_prefix": "MB",
+    "tagline": "Lowest prices in town. Home visits every day.",
+    "area": "Madhapur, Hyderabad",
+    "address": "3rd floor, Sweet Talk Plaza, Madhapur (demo address)",
+    "phone": "+91 40 0000 3333 (demo number)",
+    "theme": {
+      "primary": "#9d174d",
+      "accent": "#831843",
+      "paper": "#fdf2f8"
+    }
+  },
+  "prep_note": "Water is allowed.",
+  "tests": {
+    "LIPID_FASTING": {
+      "price": 420,
+      "turnaround_hours": 24,
+      "fasting_hours": [
+        10,
+        12
+      ]
+    },
+    "FBS": {
+      "price": 90,
+      "turnaround_hours": 4,
+      "fasting_hours": [
+        8,
+        10
+      ]
+    },
+    "HBA1C": {
+      "price": 310,
+      "turnaround_hours": 6
+    },
+    "TSH": {
+      "price": 290,
+      "turnaround_hours": 24
+    },
+    "CBC": {
+      "price": 210,
+      "turnaround_hours": 6
+    },
+    "CREATININE": {
+      "price": 190,
+      "turnaround_hours": 8
+    }
+  },
+  "walk_in": {
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "open": "07:00",
+    "close": "21:00",
+    "slot_minutes": 30,
+    "capacity": 4
+  },
+  "home_collection": {
+    "fee": 50,
+    "slots": [
+      "06:30",
+      "07:30",
+      "08:30"
+    ],
+    "capacity": 2,
+    "routes": {
+      "500075": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "500032": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "500081": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "500084": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "rules": {
+    "fasting_sample_cutoff": "09:30",
+    "horizon_days": 10,
+    "min_lead_minutes": 600
+  }
+}

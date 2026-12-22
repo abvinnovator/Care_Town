@@ -1,0 +1,12 @@
+{
+  "name": "care-town",
+  "private": true,
+  "type": "module",
+  "description": "Care Town: turn a doctor's Care Order into a booked care plan across independent provider agents.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build:local": "node tools/build_town.mjs --target local",
+    "build:prod": "node tools/build_town.mjs --target prod"
+  },
+  "engines": { "node": ">=22" }
+}

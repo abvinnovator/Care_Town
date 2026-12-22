@@ -1,0 +1,108 @@
+{
+  "catalog": 1,
+  "provider": {
+    "id": "jaldi",
+    "name": "Jaldi Jaldi Diagnostics",
+    "kind": "lab",
+    "network": "jaldi_lab",
+    "ref_prefix": "JJ",
+    "tagline": "Everything today. Decide now.",
+    "area": "Miyapur, Hyderabad",
+    "address": "Shop 9, Hurry Lane, Miyapur (demo address)",
+    "phone": "+91 40 0000 4444 (demo number)",
+    "theme": {
+      "primary": "#b91c1c",
+      "accent": "#991b1b",
+      "paper": "#fef2f2"
+    }
+  },
+  "prep_note": "Water is allowed.",
+  "tests": {
+    "LIPID_FASTING": {
+      "price": 450,
+      "turnaround_hours": 24,
+      "fasting_hours": [
+        10,
+        12
+      ]
+    },
+    "FBS": {
+      "price": 100,
+      "turnaround_hours": 4,
+      "fasting_hours": [
+        8,
+        10
+      ]
+    },
+    "HBA1C": {
+      "price": 330,
+      "turnaround_hours": 6
+    },
+    "TSH": {
+      "price": 300,
+      "turnaround_hours": 24
+    },
+    "CBC": {
+      "price": 230,
+      "turnaround_hours": 6
+    }
+  },
+  "walk_in": {
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "open": "07:00",
+    "close": "22:00",
+    "slot_minutes": 30,
+    "capacity": 4
+  },
+  "home_collection": {
+    "fee": 0,
+    "slots": [
+      "06:30",
+      "07:30",
+      "08:30"
+    ],
+    "capacity": 2,
+    "routes": {
+      "500075": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "500084": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "500032": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "rules": {
+    "fasting_sample_cutoff": "09:30",
+    "horizon_days": 10,
+    "min_lead_minutes": 600
+  }
+}

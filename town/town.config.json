@@ -1,0 +1,34 @@
+{
+  "comment": "Where each site lives. 'local' serves every site on this machine, each on its own port and so its own origin. 'prod' uses subdomains of abvamsi.online. Rebuild after changing: node tools/build_town.mjs --target <local|prod>. partners: labs whose agent network the help desk may also ask plain questions. max_turns: the most messages the visitor's agent may send one lab before it must settle or leave.",
+  "product": "Pakka",
+  "model": "alibaba/qwen3.8-flash",
+  "inference_token": "care-town-public",
+  "partners": [
+    "sunrise",
+    "citycare"
+  ],
+  "demo_proof_minutes": 10,
+  "max_turns": 6,
+  "targets": {
+    "local": {
+      "gate": "http://127.0.0.1:8090",
+      "providers": {
+        "sunrise": "http://localhost:8091",
+        "citycare": "http://localhost:8092",
+        "meethi": "http://localhost:8093",
+        "jaldi": "http://localhost:8094"
+      },
+      "inference_url": "http://127.0.0.1:8095/v1"
+    },
+    "prod": {
+      "gate": "https://care.abvamsi.online",
+      "providers": {
+        "sunrise": "https://sunrise-lab.abvamsi.online",
+        "citycare": "https://citycare-lab.abvamsi.online",
+        "meethi": "https://meethi-lab.abvamsi.online",
+        "jaldi": "https://jaldi-lab.abvamsi.online"
+      },
+      "inference_url": "https://care-ai.abvamsi.online/v1"
+    }
+  }
+}

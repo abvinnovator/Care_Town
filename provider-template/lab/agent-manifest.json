@@ -1,0 +1,59 @@
+{
+  "brand": "{{PROVIDER_NAME}} Desk",
+  "networks": [
+    {
+      "name": "{{NETWORK}}",
+      "front_man": "{{FRONT_AGENT}}",
+      "hocon": "./{{NETWORK}}.network.json",
+      "description": "Ask {{PROVIDER_NAME}} about its tests, prices, fasting rules and free sample-collection slots, and book one at its counter.",
+      "tags": ["agentified-website", "a2a", "lab", "healthcare-logistics"],
+      "sample_queries": [
+        "What does an HbA1c cost and how soon is the report ready?",
+        "Which days do you collect at home in PIN {{SAMPLE_PIN}}?",
+        "Find a home collection for LIPID_FASTING and HBA1C in {{SAMPLE_PIN}} in the next three days.",
+        "What do my reports mean? (the desk declines: no medical advice)"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "{{INFERENCE_URL}}",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites. Shares its catalog and slot reads with every site. Binding, sealed offers come from its own A2A address, /a2a."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "{{NETWORK}}",
+    "front_man": "{{FRONT_AGENT}}",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "{{ACCENT}}" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "{{NETWORK}}", "front_man": "{{FRONT_AGENT}}", "aliases": ["{{NETWORK}}", "{{FRONT_AGENT}}"], "url": "{{NETWORK}}" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_lab_info", "get_offers", "hold_slot"]
+  }
+}

@@ -1,0 +1,32 @@
+/* A conversation between two agents. Shared by Pakka and the labs' sites. */
+.talk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.entry { position: relative; padding: 0 0 12px; border-bottom: 1px solid var(--rule); }
+.entry:last-child { border-bottom: 0; }
+.entry-me { margin-left: 22px; }
+.entry-lab { margin-right: 22px; }
+.entry-who { margin: 0 0 2px; font-size: .8125rem; font-weight: 700; color: var(--soft); }
+.entry-me .entry-who { color: var(--stamp); }
+.entry-why { margin: 6px 0 0; padding-left: 10px; border-left: 2px solid var(--haldi); font-size: .8125rem; line-height: 1.4; color: var(--soft); overflow-wrap: anywhere; }
+.entry-text { margin: 0; font-size: .9375rem; line-height: 1.45; overflow-wrap: anywhere; }
+.seal { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; margin: 4px 0 0; padding: 2px 0; border: 0; background: none; color: var(--stamp); font: 600 .8125rem/1 var(--body); cursor: pointer; }
+.seal:hover { text-decoration: underline; }
+.seal-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--stamp); box-shadow: inset 0 0 0 2px var(--leaf), inset 0 0 0 6px var(--stamp); }
+.note { margin: 8px 0 0; padding: 8px 10px; font-size: .875rem; line-height: 1.4; background: var(--pencil-wash); color: var(--pencil); overflow-wrap: anywhere; }
+.note-held { background: var(--haldi-wash); color: var(--haldi-ink); }
+.note-kept { background: var(--stamp-wash); color: var(--stamp); }
+.wire { width: min(720px, 92vw); max-height: 90vh; overflow: auto; border: 0; padding: 24px; background: var(--leaf); color: var(--ink); box-shadow: 0 24px 60px rgb(20 10 10 / .35); }
+.wire::backdrop { background: rgb(40 8 12 / .55); }
+.wire h2 { margin: 0 0 4px; font: 700 1.375rem/1.2 var(--display); }
+.wire p { margin: 0 0 12px; }
+.wire-json { display: block; width: 100%; height: 38vh; min-height: 200px; padding: 12px; border: 1px solid var(--rule-dark); background: var(--page); color: var(--ink); font: .8125rem/1.5 var(--mono); resize: vertical; }
+.verdict { padding: 10px 12px; font-weight: 700; }
+.verdict.is-good { background: var(--stamp-wash); color: var(--stamp); }
+.verdict.is-bad { background: var(--pencil-wash); color: var(--pencil); }
+.wire-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 16px 0; font-size: .875rem; }
+.wire-facts dt { color: var(--soft); }
+.wire-facts dd { margin: 0; overflow-wrap: anywhere; }
+.wire pre { max-height: 40vh; overflow: auto; padding: 12px; background: var(--page); font: .75rem/1.5 var(--mono); }
+.wire-actions button { min-height: 44px; padding: 8px 18px; border: 0; background: var(--stamp); color: #fff; font-weight: 600; cursor: pointer; }
+.wire-actions .quiet { background: transparent; color: var(--ink); border: 1px solid var(--rule-dark); }
+.wire-actions { display: flex; gap: 12px; margin-top: 16px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

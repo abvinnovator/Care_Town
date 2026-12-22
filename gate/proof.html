@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proofs of broken promises · Pakka</title>
+  <meta name="description" content="Check a broken promise yourself: two messages, one signature, no judge.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="js/lib/talk.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/proof-page.js"></script>
+</head>
+<body>
+  <header class="cloth">
+    <div class="wrap mast">
+      <a class="wordmark" href="./">Pakka <span lang="hi">पक्का</span></a>
+      <nav aria-label="Pages"><a href="./#book">The book</a><a href="proof.html" aria-current="page">Proofs</a></nav>
+    </div>
+  </header>
+  <main class="wrap proof-main">
+    <h1>A broken promise needs no judge</h1>
+    <p>A proof is two messages from the same lab: what it promised, and what it asked for later. Both carry the lab's own signature, and the second names the first. Your browser does all the checking, with the key the lab publishes on its own site.</p>
+    <section aria-labelledby="shelf-h">
+      <h2 id="shelf-h">On the shelf</h2>
+      <ul id="shelf" class="shelf"><li>Looking…</li></ul>
+    </section>
+    <section id="check" aria-labelledby="check-h">
+      <h2 id="check-h">Check one yourself</h2>
+      <p id="check-line">Pick one above, or paste a proof here. Then try to forge it: change a price and watch.</p>
+      <div id="versus" class="versus" hidden></div>
+      <ol id="proof-steps" class="proof-steps"></ol>
+      <label for="proof-box">The proof</label>
+      <textarea id="proof-box" class="proof-box" spellcheck="false"></textarea>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/.well-known/*
+  Access-Control-Allow-Origin: *
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/pakka.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+/care-orders/*
+  Access-Control-Allow-Origin: *
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Link: </.well-known/ai-catalog.json>; rel="ai-catalog", </.well-known/ard.json>; rel="ard"

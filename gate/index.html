@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pakka: agents that have to keep their word</title>
+  <meta name="description" content="Your agent bargains with labs' own agents over A2A. Every promise is sealed, every trick is caught, and a broken promise becomes a proof anyone can check.">
+  <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
+  <link rel="ard" href="/.well-known/ard.json">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="js/lib/talk.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="cloth">
+    <div class="wrap mast">
+      <a class="wordmark" href="./">Pakka <span lang="hi">पक्का</span></a>
+      <nav aria-label="Pages"><a href="#book">The book</a><a href="proof.html">Proofs</a><a href="#desk">Help desk</a></nav>
+      <p class="aid">No medical advice. Emergency: <a href="tel:108">108</a></p>
+    </div>
+    <div class="wrap ask">
+      <h1>Your agent bargains. Every promise gets sealed.</h1>
+      <p class="lead">Labs send their own agents to the table. You hear every word, and a lab that breaks its promise hands you the proof.</p>
+      <form id="need" class="need">
+        <p class="sentence">
+          <span class="bit">Find <button type="button" id="tests-button" class="blank" aria-haspopup="dialog">3 tests</button></span>
+          <span class="bit">for a patient in <label><span class="visually-hidden">PIN code</span><input name="pin" inputmode="numeric" maxlength="6" size="6" autocomplete="off"></label></span>
+          <span class="bit">from <label><span class="visually-hidden">First day</span><input name="date_from" type="date"></label></span>
+          <span class="bit">to <label><span class="visually-hidden">Last day</span><input name="date_to" type="date"></label></span>
+          <span class="bit"><label><span class="visually-hidden">How</span><select name="mode"><option value="home">at home</option><option value="walk_in">at the lab</option><option value="any">at home or the lab</option></select></label>.</span>
+          <span class="bit">Look for the <label><span class="visually-hidden">Priority</span><select name="priority"><option value="cheapest">lowest price</option><option value="soonest">soonest reports</option></select></label>.</span>
+          <span class="bit">My limit is ₹<label><span class="visually-hidden">Your limit in rupees</span><input name="budget" inputmode="numeric" maxlength="6" size="5" autocomplete="off"></label>.</span>
+          <span class="bit">No lab is told my limit.</span>
+        </p>
+        <label class="wishes">Anything else your agent should keep in mind? <input name="wishes" maxlength="300" placeholder="Early morning is best, she cannot fast for long" autocomplete="off"></label>
+        <div class="ask-actions">
+          <button id="send-agent" type="submit" class="primary">Send my agent</button>
+          <button id="load-order" type="button" class="on-cloth">Use a doctor's Care Order</button>
+        </div>
+        <p id="need-error" class="need-error" role="alert"></p>
+      </form>
+    </div>
+  </header>
+
+  <div id="emergency" class="emergency" role="alert" tabindex="-1" hidden>
+    <strong>This sounds like an emergency.</strong> Call <a href="tel:108">108</a> for an ambulance, or go to the nearest emergency department now. Your message was not sent anywhere.
+    <button type="button" id="emergency-ok">I understand</button>
+  </div>
+
+  <main class="wrap">
+    <section id="book" aria-labelledby="book-h">
+      <div class="book-head">
+        <h2 id="book-h">The book</h2>
+        <p id="book-line" role="status">Nobody has been asked yet. Press “Send my agent” to watch it bargain with four demo labs. Two are told to be honest, two are not. Every word is written live by AI, so each run is different.</p>
+      </div>
+      <p id="ai-wait" class="ai-wait" role="status"></p>
+      <div id="advice" class="advice" hidden></div>
+      <div id="leaves" class="leaves"></div>
+      <form id="invite" class="invite">
+        <label for="invite-domain">Know another lab? Invite its agent by web address</label>
+        <div><input id="invite-domain" name="domain" placeholder="lab.example" autocomplete="off"><button type="submit" class="quiet">Invite</button></div>
+        <p id="invite-line" role="status"></p>
+      </form>
+    </section>
+
+    <section id="plan" class="plan" aria-labelledby="plan-h" hidden>
+      <h2 id="plan-h">What is settled</h2>
+      <ol id="steps" class="steps"></ol>
+      <button id="start-over" type="button" class="quiet">Start over</button>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-h">
+      <h2 id="how-h">Why you can deal with a stranger here</h2>
+      <dl>
+        <div><dt>Who is it?</dt><dd>Agents are found through an open register (ARD) or by web address. Each card must be signed with the key that only that domain can publish. This says who an agent is. It never says it is honest.</dd></div>
+        <div><dt>What did it say?</dt><dd>Agents talk over A2A 1.0. Each message is sealed and tied to the one before, and both sides keep the same book. Nobody can edit the past.</dd></div>
+        <div><dt>Is it playing tricks?</dt><dd>Your agent is an AI model: it reads each reply, names tricks and decides what to do. Around it, plain code cuts out hidden orders, and stops your limit, your details and rival prices from leaving. No model can overrule that part.</dd></div>
+        <div><dt>Did it keep its word?</dt><dd>The lab must seal its bill before you go to its counter. If the bill is worse than the promise, its own two signatures prove it. A rival cannot fake that, and the lab cannot deny it.</dd></div>
+      </dl>
+      <p class="limits">What this cannot prove: how good a lab's work is, or anything it never put in writing. A new agent has no record either way.</p>
+    </section>
+
+    <section id="desk" class="desk" aria-labelledby="desk-h">
+      <h2 id="desk-h">Help desk</h2>
+      <p>Ask what happened, change what you need, or have it speak to a lab for you. Your agent and this desk use the same AI model, set below.</p>
+      <p id="assistant-status" role="status">Connecting the help desk… If this message stays, it could not load. Everything above still works.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Pakka means firm, settled, for certain. An entry to the <a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web Challenge</a>. The labs are demo sites and not real: each has its own AI agent. Two are told to be honest and two are told to misbehave, so you can see what happens.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Pakka's free default model endpoint.
+# Deploy: npx wrangler deploy   (then: npx wrangler secret put UPSTREAM_KEY)
+# Custom domain care-ai.abvamsi.online needs the abvamsi.online zone on Cloudflare;
+# otherwise use the *.workers.dev URL and put it in town/town.config.json.
+name = "care-ai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+UPSTREAM_BASE = "https://openrouter.ai/api/v1"
+UPSTREAM_MODEL = "CHOOSE-A-SMALL-TOOL-CALLING-MODEL"
+PUBLIC_TOKEN = "care-town-public"
+PUBLIC_MODELS = "alibaba/qwen3.8-flash"
+ALLOWED_ORIGINS = "https://care.abvamsi.online,https://sunrise-lab.abvamsi.online,https://citycare-lab.abvamsi.online,https://meethi-lab.abvamsi.online,https://jaldi-lab.abvamsi.online,http://127.0.0.1:8090,http://localhost:8091,http://localhost:8092,http://localhost:8093,http://localhost:8094"
+MAX_TOKENS = "1200"
+PER_MINUTE = "60"
+PER_DAY = "400"
+
+# Optional per-day cap across instances:
+# [[kv_namespaces]]
+# binding = "RATE"
+# id = "<your KV namespace id>"

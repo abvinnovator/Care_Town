@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter · {{PROVIDER_NAME}}</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="js/lib/talk.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/counter.js"></script>
+</head>
+<body>
+  <p class="demo-bar">{{DEMO_LINE}}</p>
+  <header class="top"><a class="brand" href="./">{{PROVIDER_NAME}}</a></header>
+  <main class="narrow" id="counter-page">
+    <h1>Counter</h1>
+    <p id="line" role="status">Looking for your slot…</p>
+    <dl id="bill" class="bill" hidden></dl>
+    <form id="book-form" novalidate hidden>
+      <p>Only we see what you type here. The agent that brought you does not. This is a demo: use made-up details. They are checked and then thrown away.</p>
+      <div class="field"><label for="book-name">Patient's name</label><input id="book-name" name="name" maxlength="80" autocomplete="off"><p id="book-name-error" class="field-error" role="alert"></p></div>
+      <div class="field"><label for="book-phone">Mobile number</label><input id="book-phone" name="phone" type="tel" maxlength="16" autocomplete="off"><p id="book-phone-error" class="field-error" role="alert"></p></div>
+      <div class="field" id="book-address-field"><label for="book-address">Collection address</label><input id="book-address" name="address" maxlength="200" autocomplete="off"><p id="book-address-error" class="field-error" role="alert"></p></div>
+      <div class="row"><button type="submit">Confirm the booking</button><button type="button" id="cancel" class="secondary">Do not book</button></div>
+      <p id="book-request-error" class="field-error" role="alert"></p>
+    </form>
+  </main>
+  <footer>A demo for the Open Agentic Web Challenge, not a real lab.</footer>
+</body>
+</html>

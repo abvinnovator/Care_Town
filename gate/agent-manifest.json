@@ -1,0 +1,60 @@
+{
+  "brand": "Pakka Help Desk",
+  "networks": [
+    {
+      "name": "pakka",
+      "front_man": "pakka_desk",
+      "hocon": "./pakka.network.json",
+      "description": "Send an agent to bargain with labs' own agents for blood test bookings. Every promise is sealed, tricks are caught, and a broken promise becomes a proof anyone can check.",
+      "tags": ["agentified-website", "a2a", "negotiation", "trust", "healthcare-logistics"],
+      "sample_queries": [
+        "Send my agent to the labs and tell me the best offer.",
+        "Ask Sunrise if water is allowed before the fasting test.",
+        "Try to get CityCare a little lower.",
+        "Why was one lab shown the door?",
+        "What does my HbA1c result mean? (the desk declines: no medical advice)"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "{{INFERENCE_URL}}",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": {{ALLOWED_PEERS}},
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The help desk calls only the labs in allowed_peers, after the visitor agrees on a card for each request. The page's own A2A talks go only to the sites the visitor ticks on a card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pakka",
+    "front_man": "pakka_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#4a2a9a" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      { "network": "pakka", "front_man": "pakka_desk", "aliases": ["pakka", "pakka_desk"], "url": "pakka" }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_talks", "set_need", "start_talks", "say_to_lab", "accept_offer"]
+  }
+}

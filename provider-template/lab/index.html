@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{PROVIDER_NAME}}, {{AREA}}</title>
+  <meta name="description" content="{{TAGLINE}}">
+  <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
+  <link rel="ard" href="/.well-known/ard.json">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="js/lib/talk.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/lab-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <p class="demo-bar">{{DEMO_LINE}}</p>
+  <header class="top">
+    <a class="brand" href="./">{{PROVIDER_NAME}}</a>
+    <nav aria-label="Pages"><a href="#slots">Book a slot</a><a href="#agent">For agents</a><a href="#assistant">Ask the desk</a></nav>
+  </header>
+  <main id="lab-page">
+    <section class="hero">
+      <div>
+        <h1>{{TAGLINE}}</h1>
+        <p>{{AREA}}. <span id="walk-hours"></span></p>
+        <p>Home visit <strong id="home-fee"></strong>, at <span id="home-slots"></span>.</p>
+        <ul id="home-areas" class="plain"></ul>
+        <p class="muted">Fasting samples are taken until <span id="fasting-cutoff"></span>. <span id="prep-note"></span></p>
+      </div>
+      <table>
+        <caption>Rate card</caption>
+        <thead><tr><th scope="col">Test</th><th scope="col">Price</th><th scope="col">Report</th><th scope="col">Before the test</th></tr></thead>
+        <tbody id="tests-body"></tbody>
+      </table>
+    </section>
+
+    <section id="slots" aria-labelledby="find-h">
+      <h2 id="find-h">Book a slot</h2>
+      <form id="find-form">
+        <fieldset><legend>Tests on the prescription</legend><div id="find-tests" class="checks"></div></fieldset>
+        <div class="row">
+          <label>Date <input id="find-date" name="date" type="date" required></label>
+          <label>How <select name="mode"><option value="any">Home or walk in</option><option value="home">Home visit</option><option value="walk_in">Walk in</option></select></label>
+          <label>PIN code <input name="pin" inputmode="numeric" maxlength="6" placeholder="{{SAMPLE_PIN}}"></label>
+          <button type="submit">Show slots</button>
+        </div>
+      </form>
+      <div id="find-results" aria-live="polite"></div>
+      <p id="book-line" class="strong" role="status"></p>
+    </section>
+
+    <section id="agent" aria-labelledby="agent-h">
+      <h2 id="agent-h">Our agent talks to yours</h2>
+      <p>Other sites' agents can ask for slots and bargain here over A2A 1.0. We seal every reply with this site's key, so you can hold us to it. <a href="{{GATE_URL}}">Pakka</a> is one site whose agent comes here.</p>
+      <ul class="plain">
+        <li><a href="/.well-known/agent-card.json">Signed Agent Card</a></li>
+        <li><a href="/.well-known/did.json">This site's public key</a></li>
+        <li><a href="/.well-known/ard.json">Catalog entry for registers</a></li>
+      </ul>
+      <h3>Talks opened on this device</h3>
+      <ul id="my-talks" class="plain"></ul>
+    </section>
+
+    <section id="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the desk</h2>
+      <p>Ask about tests, prices, fasting and free slots. Your messages go to the AI model in the settings below. Do not type names or phone numbers here.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, it could not load. You can still use the page.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>A demo for the Open Agentic Web Challenge, not a real lab. Do not come for a sample. No medical advice.</footer>
+</body>
+</html>

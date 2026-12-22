@@ -1,0 +1,12 @@
+{
+  "care_order": 1,
+  "id": "CO-7Q4M",
+  "issued_by": "https://lotus-clinic.abvamsi.online/lotus_clinic",
+  "tests": ["LIPID_FASTING", "HBA1C", "TSH"],
+  "medicines": [
+    { "code": "MET500", "qty": 30 },
+    { "code": "ATV10", "qty": 30 },
+    { "code": "TEL40", "qty": 30 }
+  ],
+  "follow_up": { "after": "all_reports_ready", "within_days": 10 }
+}
